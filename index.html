@@ -6,159 +6,140 @@
   <title>KOBALT / 99 — Modular Sound Architecture & Production</title>
   <meta name="description" content="Precision analog music production, modular synthesis, and high-voltage sound engineering by KOBALT / 99.">
   
-  <!-- Typography: Syne (Ultra-modern Display) & Space Mono (Telemetry Monospace) -->
+  <!-- Typography: Syne (Display) & Space Mono (Telemetry) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Core Design System -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="crt-active">
-  <!-- Subtle CRT Scanline & Grain Shroud -->
+  <!-- Subtle Atmospheric CRT Raster -->
   <div class="screen-mesh" aria-hidden="true"></div>
   <div class="crt-beam" aria-hidden="true"></div>
 
-  <!-- Telemetry System HUD (Top Fixed Bar) -->
+  <!-- Floating Glass Header -->
   <header class="hud-bar">
     <div class="hud-cluster">
       <span class="status-indicator live-pulse"></span>
-      <span class="telemetry-tag">SYS: ONLINE</span>
+      <span class="telemetry-tag">ONLINE</span>
       <span class="telemetry-separator">/</span>
       <span class="telemetry-tag" id="hud-clock">00:00:00 UTC</span>
     </div>
     
-    <div class="hud-center">
+    <a href="#" class="hud-center">
       <span class="hud-brand">KOBALT / 99</span>
-      <span class="hud-sub">MODULAR SOUND ARCHITECTURE</span>
-    </div>
+    </a>
 
     <div class="hud-cluster hud-actions">
-      <span class="telemetry-tag highlight">BPM: 128.00</span>
-      <span class="telemetry-separator">/</span>
-      <button id="toggle-crt" class="hud-btn" type="button" aria-label="Toggle CRT Monitor Filter">CRT: ON</button>
-      <a href="#dispatch" class="hud-btn hud-btn-amber">DISPATCH SIGNAL</a>
+      <span class="telemetry-tag highlight hide-mobile">128.00 BPM</span>
+      <button id="toggle-crt" class="hud-pill-ghost" type="button" aria-label="Toggle CRT Monitor Filter">CRT: ON</button>
+      <a href="#dispatch" class="hud-pill-amber">DISPATCH SIGNAL</a>
     </div>
   </header>
 
-  <main id="app-viewport">
-    <!-- HERO: Master Oscilloscope Console -->
-    <section class="master-console" id="console">
-      <div class="console-telemetry-meta">
-        <div class="meta-block">
+  <!-- HERO: Full-Bleed Edge-to-Edge Sonic Stage -->
+  <section class="hero-stage" id="console">
+    <!-- Unboxed Edge-to-Edge Live Oscilloscope Canvas -->
+    <div class="hero-canvas-backdrop">
+      <canvas id="oscilloscope" width="1440" height="720"></canvas>
+      <div class="canvas-vignette" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-inner">
+      <!-- Floating Top Telemetry Line -->
+      <div class="hero-meta-strip">
+        <div class="meta-item">
           <span class="meta-label">ARCHITECTURE</span>
           <span class="meta-val">ANALOG PROTOCOL V4</span>
         </div>
-        <div class="meta-block">
-          <span class="meta-label">ENGINEERING CORE</span>
-          <span class="meta-val">CUSTOM MODULAR / 96kHz</span>
+        <div class="meta-item">
+          <span class="meta-label">MASTER BUS</span>
+          <span class="meta-val green" id="bus-state">STANDBY // READY</span>
         </div>
-        <div class="meta-block right-align">
-          <span class="meta-label">SIGNAL FREQUENCY</span>
-          <span class="meta-val" id="freq-readout">440.00 Hz</span>
-        </div>
-      </div>
-
-      <!-- The Real-Time Audio Canvas -->
-      <div class="oscilloscope-bay">
-        <div class="scope-glass">
-          <canvas id="oscilloscope" width="1280" height="420"></canvas>
-          <div class="scope-grid-lines" aria-hidden="true"></div>
-          
-          <div class="scope-overlay-readout">
-            <div class="readout-group">
-              <span class="micro-label">MASTER BUS</span>
-              <span class="micro-val" id="bus-state">STANDBY // READY</span>
-            </div>
-            <div class="readout-group">
-              <span class="micro-label">PEAK LEVEL</span>
-              <span class="micro-val amber" id="peak-meter">-6.2 dB</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Master Deck Interactive Scrub & Play Controls -->
-        <div class="deck-controls">
-          <button id="master-trigger" class="play-trigger-btn" type="button">
-            <span class="btn-bracket">[</span>
-            <span class="btn-text">INITIALIZE AUDIO FEED</span>
-            <span class="btn-bracket">]</span>
-          </button>
-          
-          <div class="knob-telemetry-deck">
-            <div class="control-unit">
-              <label for="filter-param" class="param-title">FLT. CUTOFF</label>
-              <input type="range" id="filter-param" min="20" max="20000" value="8500" class="analog-fader">
-              <span class="param-val" id="filter-val">8.50 kHz</span>
-            </div>
-
-            <div class="control-unit">
-              <label for="resonance-param" class="param-title">RESONANCE</label>
-              <input type="range" id="resonance-param" min="1" max="24" value="6" class="analog-fader">
-              <span class="param-val" id="res-val">Q 6.0</span>
-            </div>
-
-            <div class="control-unit">
-              <label for="drive-param" class="param-title">TUBE DRIVE</label>
-              <input type="range" id="drive-param" min="0" max="100" value="38" class="analog-fader">
-              <span class="param-val" id="drive-val">38%</span>
-            </div>
-          </div>
+        <div class="meta-item">
+          <span class="meta-label">SIGNAL / PEAK</span>
+          <span class="meta-val amber"><span id="freq-readout">440.00 Hz</span> · <span id="peak-meter">-6.2 dB</span></span>
         </div>
       </div>
 
-      <div class="hero-statement">
+      <!-- Centerpiece Kinetic Headline -->
+      <div class="hero-headline-wrap">
+        <span class="hero-kicker">MODULAR SOUND ARCHITECTURE &amp; ENGINEERING</span>
         <h1 class="hero-display-title">
           <span>SURGICAL PRECISION.</span>
           <span class="outline-variant">ANALOG DESTRUCTION.</span>
         </h1>
-        <p class="hero-bio">
-          Underground electronic production, heavy cinematic soundscapes, and hybrid modular beat architecture engineered for label releases, sync scoring, and boundary-pushing artists worldwide.
-        </p>
+        
+        <div class="hero-action-row">
+          <button id="master-trigger" class="pill-trigger-btn" type="button">
+            <span class="play-dot"></span>
+            <span class="btn-text">INITIALIZE AUDIO FEED</span>
+          </button>
+          <p class="hero-bio">
+            Underground electronic production, heavy cinematic soundscapes, and modular beat architecture crafted for label releases, sync scoring, and boundary-pushing artists.
+          </p>
+        </div>
       </div>
-    </section>
 
-    <!-- SECTION: Channel Strips (Discography & Production Showcase) -->
+      <!-- Floating Unboxed Hardware Fader Strip -->
+      <div class="floating-fader-bar">
+        <div class="control-unit">
+          <div class="control-top">
+            <label for="filter-param" class="param-title">FLT. CUTOFF</label>
+            <span class="param-val" id="filter-val">8.50 kHz</span>
+          </div>
+          <input type="range" id="filter-param" min="20" max="20000" value="8500" class="analog-fader">
+        </div>
+
+        <div class="control-unit">
+          <div class="control-top">
+            <label for="resonance-param" class="param-title">RESONANCE</label>
+            <span class="param-val" id="res-val">Q 6.0</span>
+          </div>
+          <input type="range" id="resonance-param" min="1" max="24" value="6" class="analog-fader">
+        </div>
+
+        <div class="control-unit">
+          <div class="control-top">
+            <label for="drive-param" class="param-title">TUBE DRIVE</label>
+            <span class="param-val" id="drive-val">38%</span>
+          </div>
+          <input type="range" id="drive-param" min="0" max="100" value="38" class="analog-fader">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main id="app-viewport">
+    <!-- SECTION 01: Open Editorial Channel Ledger (Zero Boxes) -->
     <section class="channel-bay" id="channels">
-      <div class="section-badge">
-        <span class="badge-index">01</span>
-        <h2 class="badge-title">MASTER CHANNEL STRIPS // DISCOGRAPHY</h2>
-        <span class="badge-line"></span>
-        <span class="badge-telemetry">4 CHANNELS LOADED</span>
+      <div class="section-header">
+        <span class="section-index">01 / DISCOGRAPHY</span>
+        <h2 class="section-heading">SELECTED CHANNEL STRIPS</h2>
+        <span class="section-sub">HOVER OR AUDITION STEMS TO MODULATE LIVE WAVEFORM</span>
       </div>
 
-      <div class="strips-matrix">
-        <!-- Channel 01 -->
-        <article class="strip-card" data-track-id="01" data-bpm="134" data-key="D MINOR" data-role="Original Production / Mix">
-          <div class="strip-header">
-            <span class="strip-id">CH / 01</span>
-            <span class="strip-status">ARMED</span>
+      <div class="track-ledger">
+        <!-- Row 01 -->
+        <article class="track-row" data-track-id="01" data-bpm="134" data-key="D MINOR">
+          <div class="track-col-id">CH / 01</div>
+          <div class="track-col-main">
+            <span class="track-genre">DARK TECHNO · MODULAR</span>
+            <h3 class="track-title">NEURAL VOID</h3>
           </div>
-          <div class="strip-body">
-            <div class="strip-meta">
-              <span class="track-genre">DARK TECHNO / MODULAR</span>
-              <h3 class="track-title">NEURAL VOID</h3>
-              <p class="track-credits">Label: Vertex Records · Role: Producer, Mix & Master</p>
-            </div>
-            <div class="strip-telemetry-grid">
-              <div class="telemetry-cell">
-                <span class="t-k">TEMPO</span>
-                <span class="t-v">134 BPM</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">ROOT KEY</span>
-                <span class="t-v">D MIN</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">YEAR</span>
-                <span class="t-v">2026</span>
-              </div>
-            </div>
+          <div class="track-col-credits">
+            <span class="credit-label">LABEL / ROLE</span>
+            <span class="credit-val">Vertex Records · Producer &amp; Master</span>
           </div>
-          <div class="strip-footer">
+          <div class="track-col-specs">
+            <span class="spec-pill">134 BPM</span>
+            <span class="spec-pill">D MIN</span>
+          </div>
+          <div class="track-col-action">
             <button class="strip-audition-btn" data-audio-freq="110" type="button">
               <span class="audition-icon">▶</span>
-              <span class="audition-label">AUDITION STEM</span>
+              <span class="audition-label">AUDITION</span>
             </button>
             <div class="signal-meter" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
@@ -166,37 +147,25 @@
           </div>
         </article>
 
-        <!-- Channel 02 -->
-        <article class="strip-card" data-track-id="02" data-bpm="142" data-key="F# MINOR" data-role="Production & Sound Design">
-          <div class="strip-header">
-            <span class="strip-id">CH / 02</span>
-            <span class="strip-status">ARMED</span>
+        <!-- Row 02 -->
+        <article class="track-row" data-track-id="02" data-bpm="142" data-key="F# MINOR">
+          <div class="track-col-id">CH / 02</div>
+          <div class="track-col-main">
+            <span class="track-genre">INDUSTRIAL BASS · DRILL</span>
+            <h3 class="track-title">SUB-SURFACE 808</h3>
           </div>
-          <div class="strip-body">
-            <div class="strip-meta">
-              <span class="track-genre">INDUSTRIAL BASS / DRILL</span>
-              <h3 class="track-title">SUB-SURFACE 808</h3>
-              <p class="track-credits">Artist: K-V-R · Role: Executive Producer</p>
-            </div>
-            <div class="strip-telemetry-grid">
-              <div class="telemetry-cell">
-                <span class="t-k">TEMPO</span>
-                <span class="t-v">142 BPM</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">ROOT KEY</span>
-                <span class="t-v">F# MIN</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">YEAR</span>
-                <span class="t-v">2025</span>
-              </div>
-            </div>
+          <div class="track-col-credits">
+            <span class="credit-label">ARTIST / ROLE</span>
+            <span class="credit-val">K-V-R · Executive Producer</span>
           </div>
-          <div class="strip-footer">
+          <div class="track-col-specs">
+            <span class="spec-pill">142 BPM</span>
+            <span class="spec-pill">F# MIN</span>
+          </div>
+          <div class="track-col-action">
             <button class="strip-audition-btn" data-audio-freq="73.4" type="button">
               <span class="audition-icon">▶</span>
-              <span class="audition-label">AUDITION STEM</span>
+              <span class="audition-label">AUDITION</span>
             </button>
             <div class="signal-meter" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
@@ -204,37 +173,25 @@
           </div>
         </article>
 
-        <!-- Channel 03 -->
-        <article class="strip-card" data-track-id="03" data-bpm="94" data-key="C MINOR" data-role="Original Game Score">
-          <div class="strip-header">
-            <span class="strip-id">CH / 03</span>
-            <span class="strip-status">ARMED</span>
+        <!-- Row 03 -->
+        <article class="track-row" data-track-id="03" data-bpm="94" data-key="C MINOR">
+          <div class="track-col-id">CH / 03</div>
+          <div class="track-col-main">
+            <span class="track-genre">CINEMATIC SCORING · CYBER</span>
+            <h3 class="track-title">SYNTHETIC RAIN</h3>
           </div>
-          <div class="strip-body">
-            <div class="strip-meta">
-              <span class="track-genre">CINEMATIC SCORING / CYBER</span>
-              <h3 class="track-title">SYNTHETIC RAIN</h3>
-              <p class="track-credits">Project: 'Neon Shroud' OST · Role: Score & Foley</p>
-            </div>
-            <div class="strip-telemetry-grid">
-              <div class="telemetry-cell">
-                <span class="t-k">TEMPO</span>
-                <span class="t-v">94 BPM</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">ROOT KEY</span>
-                <span class="t-v">C MIN</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">YEAR</span>
-                <span class="t-v">2025</span>
-              </div>
-            </div>
+          <div class="track-col-credits">
+            <span class="credit-label">PROJECT / ROLE</span>
+            <span class="credit-val">‘Neon Shroud’ OST · Original Score</span>
           </div>
-          <div class="strip-footer">
+          <div class="track-col-specs">
+            <span class="spec-pill">94 BPM</span>
+            <span class="spec-pill">C MIN</span>
+          </div>
+          <div class="track-col-action">
             <button class="strip-audition-btn" data-audio-freq="130.8" type="button">
               <span class="audition-icon">▶</span>
-              <span class="audition-label">AUDITION STEM</span>
+              <span class="audition-label">AUDITION</span>
             </button>
             <div class="signal-meter" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
@@ -242,37 +199,25 @@
           </div>
         </article>
 
-        <!-- Channel 04 -->
-        <article class="strip-card" data-track-id="04" data-bpm="122" data-key="A MINOR" data-role="Modular Sound Design">
-          <div class="strip-header">
-            <span class="strip-id">CH / 04</span>
-            <span class="strip-status">ARMED</span>
+        <!-- Row 04 -->
+        <article class="track-row" data-track-id="04" data-bpm="122" data-key="A MINOR">
+          <div class="track-col-id">CH / 04</div>
+          <div class="track-col-main">
+            <span class="track-genre">ANALOG IDM · AMBIENT</span>
+            <h3 class="track-title">PULSE MATRIX</h3>
           </div>
-          <div class="strip-body">
-            <div class="strip-meta">
-              <span class="track-genre">ANALOG IDM / AMBIENT</span>
-              <h3 class="track-title">PULSE MATRIX</h3>
-              <p class="track-credits">Release: Prototype EP · Role: Sound Design & Mix</p>
-            </div>
-            <div class="strip-telemetry-grid">
-              <div class="telemetry-cell">
-                <span class="t-k">TEMPO</span>
-                <span class="t-v">122 BPM</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">ROOT KEY</span>
-                <span class="t-v">A MIN</span>
-              </div>
-              <div class="telemetry-cell">
-                <span class="t-k">YEAR</span>
-                <span class="t-v">2026</span>
-              </div>
-            </div>
+          <div class="track-col-credits">
+            <span class="credit-label">RELEASE / ROLE</span>
+            <span class="credit-val">Prototype EP · Sound Design &amp; Mix</span>
           </div>
-          <div class="strip-footer">
+          <div class="track-col-specs">
+            <span class="spec-pill">122 BPM</span>
+            <span class="spec-pill">A MIN</span>
+          </div>
+          <div class="track-col-action">
             <button class="strip-audition-btn" data-audio-freq="220" type="button">
               <span class="audition-icon">▶</span>
-              <span class="audition-label">AUDITION STEM</span>
+              <span class="audition-label">AUDITION</span>
             </button>
             <div class="signal-meter" aria-hidden="true">
               <span></span><span></span><span></span><span></span><span></span>
@@ -282,116 +227,108 @@
       </div>
     </section>
 
-    <!-- SECTION: Analog Signal Chain & Bento Telemetry -->
+    <!-- SECTION 02: Open Architectural Hardware Columns (No Cards) -->
     <section class="hardware-bay" id="hardware">
-      <div class="section-badge">
-        <span class="badge-index">02</span>
-        <h2 class="badge-title">SIGNAL CHAIN // HARDWARE RIG</h2>
-        <span class="badge-line"></span>
-        <span class="badge-telemetry">ANALOG DOMAIN</span>
+      <div class="section-header">
+        <span class="section-index">02 / SIGNAL CHAIN</span>
+        <h2 class="section-heading">THE ANALOG RIG</h2>
+        <span class="section-sub">ZERO-COMPROMISE HARDWARE ROUTING</span>
       </div>
 
-      <div class="bento-rack">
-        <div class="bento-unit unit-wide">
-          <span class="unit-code">RACK-01 // SYNTHESIS</span>
-          <h3 class="unit-title">CUSTOM EURORACK MODULAR</h3>
-          <p class="unit-desc">Dual Make Noise DPO oscillators, Mutable Instruments Clouds granular processor, and Intellijel Rainmaker delay unit for evolving, unrepeatable sonic textures.</p>
-          <div class="unit-led-row">
+      <div class="open-spec-grid">
+        <div class="spec-column">
+          <span class="col-num">01</span>
+          <h3 class="col-title">CUSTOM EURORACK</h3>
+          <p class="col-desc">Dual Make Noise DPO oscillators, Mutable Clouds granular texture engine, and Intellijel Rainmaker multi-tap delay.</p>
+          <div class="col-footer-line">
             <span class="led green"></span>
-            <span class="led amber"></span>
-            <span class="led green"></span>
-            <span class="led-tag">PATCH BAY ACTIVE</span>
+            <span>PATCH BAY ACTIVE</span>
           </div>
         </div>
 
-        <div class="bento-unit">
-          <span class="unit-code">RACK-02 // DYNAMICS</span>
-          <h3 class="unit-title">SSL G-COMP MASTER</h3>
-          <p class="unit-desc">Solid State Logic stereo bus compressor providing cohesive analog glue and punch to final mixes.</p>
-          <span class="unit-spec">RATIO: 4:1 · ATK: 30ms</span>
+        <div class="spec-column">
+          <span class="col-num">02</span>
+          <h3 class="col-title">SSL G-COMP MASTER</h3>
+          <p class="col-desc">Solid State Logic stereo VCA bus compression delivering unmistakable analog cohesion, weight, and punch.</p>
+          <div class="col-footer-line">
+            <span>RATIO 4:1 · ATK 30ms</span>
+          </div>
         </div>
 
-        <div class="bento-unit">
-          <span class="unit-code">RACK-03 // FILTERS</span>
-          <h3 class="unit-title">MOOG LADDER 500</h3>
-          <p class="unit-desc">Genuine 4-pole 24dB/octave transistor ladder filter with harmonic drive saturation.</p>
-          <span class="unit-spec">RESONANCE: HARMONIC</span>
+        <div class="spec-column">
+          <span class="col-num">03</span>
+          <h3 class="col-title">MOOG LADDER 500</h3>
+          <p class="col-desc">Classic 4-pole 24dB/octave transistor ladder filter driving rich asymmetric harmonic saturation.</p>
+          <div class="col-footer-line">
+            <span>RESONANCE: HARMONIC</span>
+          </div>
         </div>
 
-        <div class="bento-unit unit-tall">
-          <span class="unit-code">RACK-04 // CONVERSION</span>
-          <h3 class="unit-title">PRISM SOUND DREAM AD/DA</h3>
-          <p class="unit-desc">Reference-grade clocking and conversion maintaining pristine dynamic headroom.</p>
-          <div class="telemetry-readout-card">
-            <span>CLOCK JITTER: &lt; 1ps</span>
-            <span>DNR: 130 dB</span>
-            <span>SAMPLING: 192 kHz / 32-BIT</span>
+        <div class="spec-column">
+          <span class="col-num">04</span>
+          <h3 class="col-title">PRISM AD/DA CLOCK</h3>
+          <p class="col-desc">Master reference conversion capturing every transient at 192 kHz with sub-picosecond jitter stability.</p>
+          <div class="col-footer-line">
+            <span>DNR: 130 dB · 32-BIT</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION: Dispatch Transmission (Contact / Bookings) -->
+    <!-- SECTION 03: Minimalist Underline Dispatch (Unboxed Split) -->
     <section class="dispatch-bay" id="dispatch">
-      <div class="section-badge">
-        <span class="badge-index">03</span>
-        <h2 class="badge-title">TRANSMIT FREQUENCY // DISPATCH</h2>
-        <span class="badge-line"></span>
-        <span class="badge-telemetry">SIGNAL READY</span>
+      <div class="section-header">
+        <span class="section-index">03 / BOOKINGS</span>
+        <h2 class="section-heading">DISPATCH SIGNAL</h2>
+        <span class="section-sub">Q2 COMMISSIONS &amp; SCORING OPEN</span>
       </div>
 
-      <div class="dispatch-console">
+      <div class="dispatch-split">
         <div class="dispatch-info">
-          <h3 class="dispatch-headline">START A PRODUCTION COLLABORATION.</h3>
-          <p class="dispatch-sub">Inquire regarding track production, mixing & mastering, or bespoke original scores for media and games.</p>
+          <h3 class="dispatch-headline">LET’S BUILD SOMETHING UNIGNORABLE.</h3>
+          <p class="dispatch-sub">Available for executive production, stem mixing &amp; analog mastering, and original scores for film or games.</p>
           
           <div class="dispatch-coordinates">
             <div class="coord-item">
-              <span class="coord-label">STUDIO LOCATION</span>
+              <span class="coord-label">STUDIO BASE</span>
               <span class="coord-val">BERLIN // REMOTE WORLDWIDE</span>
             </div>
             <div class="coord-item">
-              <span class="coord-label">DIRECT SIGNAL</span>
+              <span class="coord-label">DIRECT FREQUENCY</span>
               <a href="mailto:signal@kobalt99.audio" class="coord-val hover-link">signal@kobalt99.audio</a>
-            </div>
-            <div class="coord-item">
-              <span class="coord-label">AVAILABILITY</span>
-              <span class="coord-val amber">Q2 COMMISSIONS OPEN</span>
             </div>
           </div>
         </div>
 
-        <form class="analog-form" id="booking-form" onsubmit="event.preventDefault();">
+        <form class="underline-form" id="booking-form" onsubmit="event.preventDefault();">
           <div class="form-row">
             <div class="field-wrap">
-              <label for="caller-name" class="field-label">CLIENT / ARTIST NAME</label>
-              <input type="text" id="caller-name" class="analog-input" placeholder="e.g. Elena Vance" required>
+              <label for="caller-name" class="field-label">YOUR NAME / ALIAS</label>
+              <input type="text" id="caller-name" class="line-input" placeholder="e.g. Elena Vance" required>
             </div>
             <div class="field-wrap">
-              <label for="caller-freq" class="field-label">RETURN FREQUENCY (EMAIL)</label>
-              <input type="email" id="caller-freq" class="analog-input" placeholder="artist@domain.com" required>
+              <label for="caller-freq" class="field-label">EMAIL ADDRESS</label>
+              <input type="email" id="caller-freq" class="line-input" placeholder="artist@domain.com" required>
             </div>
           </div>
 
           <div class="field-wrap">
-            <label for="project-type" class="field-label">COLLABORATION TYPE</label>
-            <select id="project-type" class="analog-input select-styled">
-              <option value="production">Full Track Production & Arrangement</option>
-              <option value="mixing">Stem Mixing & Analog Master</option>
+            <label for="project-type" class="field-label">SCOPE OF WORK</label>
+            <select id="project-type" class="line-input select-styled">
+              <option value="production">Full Track Production &amp; Arrangement</option>
+              <option value="mixing">Stem Mixing &amp; Analog Master</option>
               <option value="scoring">Original Film / Game Score</option>
               <option value="sounddesign">Custom Modular Sound Design</option>
             </select>
           </div>
 
           <div class="field-wrap">
-            <label for="project-specs" class="field-label">PROJECT SPECIFICATIONS & BRIEF</label>
-            <textarea id="project-specs" class="analog-input text-area" rows="4" placeholder="Detail your references, timeline, and sonic goals..."></textarea>
+            <label for="project-specs" class="field-label">PROJECT BRIEF &amp; REFERENCES</label>
+            <textarea id="project-specs" class="line-input text-area" rows="3" placeholder="Tell me about the sound, deadline, and creative direction..."></textarea>
           </div>
 
-          <button type="submit" class="submit-signal-btn">
-            <span class="btn-bracket">[</span>
-            <span class="btn-label">TRANSMIT SIGNAL</span>
-            <span class="btn-bracket">]</span>
+          <button type="submit" class="pill-submit-btn">
+            <span class="btn-label">TRANSMIT SIGNAL →</span>
           </button>
           
           <div id="form-feedback" class="form-feedback-hud" aria-live="polite"></div>
@@ -400,22 +337,19 @@
     </section>
   </main>
 
-  <!-- Footer Telemetry -->
+  <!-- Minimalist Footer -->
   <footer class="system-footer">
     <div class="footer-left">
       <span class="terminal-symbol">&gt;_</span>
-      <span>KOBALT / 99 PROTOCOL © 2026</span>
-      <span class="footer-divider">|</span>
-      <span>ALL RIGHTS RESERVED</span>
+      <span>KOBALT / 99 © 2026</span>
     </div>
     <div class="footer-right">
-      <span>LATENCY: 1.2ms</span>
-      <span class="footer-divider">|</span>
-      <span>AUDIO ENGINE: WEB AUDIO SYNTHESIS</span>
+      <span>WEB AUDIO ENGINE</span>
+      <span class="footer-divider">/</span>
+      <span>BUILT WITHOUT TEMPLATES</span>
     </div>
   </footer>
 
-  <!-- Native ES Module Application Logic -->
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
